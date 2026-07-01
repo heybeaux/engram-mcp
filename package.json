@@ -1,7 +1,7 @@
 {
   "name": "@openengram/mcp",
-  "version": "1.1.0",
-  "description": "MCP server for Engram — persistent memory for AI agents. Works with Claude Desktop, Cursor, and any MCP client.",
+  "version": "1.1.1",
+  "description": "MCP server for Engram \u2014 persistent memory for AI agents. Works with Claude Desktop, Cursor, and any MCP client.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -45,7 +45,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/agent-memory/engram-mcp-server.git"
+    "url": "git+https://github.com/heybeaux/engram-mcp.git"
   },
   "publishConfig": {
     "access": "public"
@@ -55,7 +55,7 @@
   },
   "author": "",
   "bugs": {
-    "url": "https://github.com/agent-memory/engram-mcp-server/issues"
+    "url": "https://github.com/heybeaux/engram-mcp/issues"
   },
-  "homepage": "https://github.com/agent-memory/engram-mcp-server#readme"
+  "homepage": "https://github.com/heybeaux/engram-mcp#readme"
 }

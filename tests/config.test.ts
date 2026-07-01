@@ -34,21 +34,19 @@ describe('loadConfig', () => {
     const { loadConfig } = await import('../src/config.js');
     const config = loadConfig();
 
-    expect(config.baseUrl).toBe('http://localhost:3001');
+    expect(config.baseUrl).toBe('https://api.openengram.ai');
     expect(config.logLevel).toBe('warn');
   });
 
-  it('exits if API key missing', async () => {
+  it('allows API key to be provided later by transport/client config', async () => {
     delete process.env.ENGRAM_API_KEY;
     process.env.ENGRAM_USER_ID = 'user';
 
-    const mockExit = vi.spyOn(process, 'exit').mockImplementation(() => { throw new Error('exit'); });
-
     const { loadConfig } = await import('../src/config.js');
-    expect(() => loadConfig()).toThrow('exit');
-    expect(mockExit).toHaveBeenCalledWith(1);
+    const config = loadConfig();
 
-    mockExit.mockRestore();
+    expect(config.apiKey).toBe('');
+    expect(config.userId).toBe('user');
   });
 
   it('rejects non-localhost HTTP URLs', async () => {
